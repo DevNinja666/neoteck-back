@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using Microsoft.AspNetCore.Http;
 using Neotech.Application.DTOs;
 using Neotech.Application.Services;
@@ -2581,43 +2581,36 @@ public class ProductService : IProductService
         try
         {
             // Check if categories already exist
-            var existingCategories = await _unitOfWork.Repository<Category>().FindAsync(c => c.Name.Contains("Ticarət") || c.Name.Contains("Kompüter"), cancellationToken);
+            var existingCategories = await _unitOfWork.Repository<Category>().FindAsync(c => c.Name.Contains("Smartphones") || c.Name.Contains("Laptops"), cancellationToken);
             if (existingCategories.Any())
             {
-                throw new InvalidOperationException("Azerbaijani categories already exist in the database.");
+                throw new InvalidOperationException("Categories already exist in the database.");
             }
 
             var categories = new List<Category>();
             var sortOrder = 1;
 
-            // 1. Ticarət avadanlıqları (Trade Equipment)
-            var ticaretId = Guid.NewGuid();
-            var ticaret = new Category
+            // 1. Smartphones
+            var smartphonesId = Guid.NewGuid();
+            var smartphones = new Category
             {
-                Id = ticaretId,
-                Name = "Ticarət avadanlıqları",
-                Slug = "ticaret-avadanliqlari",
-                Description = "Ticarət üçün lazım olan avadanlıqlar",
+                Id = smartphonesId,
+                Name = "Smartphones",
+                Slug = "smartphones",
+                Description = "Latest smartphones and mobile devices",
                 IsActive = true,
                 SortOrder = sortOrder++,
                 CreatedAt = DateTime.UtcNow
             };
-            categories.Add(ticaret);
+            categories.Add(smartphones);
 
-            // Subcategories for Ticarət avadanlıqları
-            var ticaretSubcategories = new[]
+            var smartphonesSubcategories = new[]
             {
-                ("POS Komputerlər", "pos-komputerler", "POS sistemlər üçün komputerlər"),
-                ("Çek priterlər", "cek-printerler", "Çek çap edən priterlər"),
-                ("Barkod printerlər", "barkod-printerler", "Barkod çap edən priterlər"),
-                ("Mini printerlər", "mini-printerler", "Kiçik ölçülü priterlər"),
-                ("Barkod scanerlər", "barkod-scanerler", "Barkod oxuyan cihazlar"),
-                ("Tərəzilər", "tereziler", "Çəki ölçən tərəzilər"),
-                ("Pul yeşikləri", "pul-yesikleri", "Pul saxlama yeşikləri"),
-                ("Çek və Barkod kağızları", "cek-ve-barkod-kagizlari", "Çek və barkod üçün kağızlar")
+                ("Android Phones", "android-phones", "Smartphones running on Android OS"),
+                ("iPhones", "iphones", "Apple's iOS smartphones")
             };
 
-            foreach (var (name, slug, description) in ticaretSubcategories)
+            foreach (var (name, slug, description) in smartphonesSubcategories)
             {
                 categories.Add(new Category
                 {
@@ -2626,36 +2619,33 @@ public class ProductService : IProductService
                     Slug = slug,
                     Description = description,
                     IsActive = true,
-                    SortOrder = categories.Count(c => c.ParentCategoryId == ticaretId) + 1,
-                    ParentCategoryId = ticaretId,
+                    SortOrder = categories.Count(c => c.ParentCategoryId == smartphonesId) + 1,
+                    ParentCategoryId = smartphonesId,
                     CreatedAt = DateTime.UtcNow
                 });
             }
 
-            // 2. Kompüterlər (Computers)
-            var komputerlerId = Guid.NewGuid();
-            var komputerler = new Category
+            // 2. Laptops
+            var laptopsId = Guid.NewGuid();
+            var laptops = new Category
             {
-                Id = komputerlerId,
-                Name = "Kompüterlər",
-                Slug = "komputerler",
-                Description = "Müxtəlif növ kompüterlər",
+                Id = laptopsId,
+                Name = "Laptops",
+                Slug = "laptops",
+                Description = "Portable computing devices for every need",
                 IsActive = true,
                 SortOrder = sortOrder++,
                 CreatedAt = DateTime.UtcNow
             };
-            categories.Add(komputerler);
+            categories.Add(laptops);
 
-            // Subcategories for Kompüterlər
-            var komputerlerSubcategories = new[]
+            var laptopsSubcategories = new[]
             {
-                ("Ofis Kompüterləri", "ofis-komputerleri", "Ofis işləri üçün kompüterlər"),
-                ("Oyun və Dizayn Kompüterləri", "oyun-ve-dizayn-komputerleri", "Oyun və dizayn üçün güclü kompüterlər"),
-                ("Monoboklar", "monoboklar", "Bir hissədə kompüterlər"),
-                ("Mini Kompüterləri", "mini-komputerleri", "Kiçik ölçülü kompüterlər")
+                ("Gaming Laptops", "gaming-laptops", "High-performance laptops for gaming"),
+                ("Business Laptops", "business-laptops", "Reliable and secure laptops for professional use")
             };
 
-            foreach (var (name, slug, description) in komputerlerSubcategories)
+            foreach (var (name, slug, description) in laptopsSubcategories)
             {
                 categories.Add(new Category
                 {
@@ -2664,35 +2654,33 @@ public class ProductService : IProductService
                     Slug = slug,
                     Description = description,
                     IsActive = true,
-                    SortOrder = categories.Count(c => c.ParentCategoryId == komputerlerId) + 1,
-                    ParentCategoryId = komputerlerId,
+                    SortOrder = categories.Count(c => c.ParentCategoryId == laptopsId) + 1,
+                    ParentCategoryId = laptopsId,
                     CreatedAt = DateTime.UtcNow
                 });
             }
 
-            // 3. Noutbuklar (Laptops)
-            var noutbuklarId = Guid.NewGuid();
-            var noutbuklar = new Category
+            // 3. Computers
+            var computersId = Guid.NewGuid();
+            var computers = new Category
             {
-                Id = noutbuklarId,
-                Name = "Noutbuklar",
-                Slug = "noutbuklar",
-                Description = "Müxtəlif növ noutbuklar",
+                Id = computersId,
+                Name = "Computers",
+                Slug = "computers",
+                Description = "Desktop PCs and workstations",
                 IsActive = true,
                 SortOrder = sortOrder++,
                 CreatedAt = DateTime.UtcNow
             };
-            categories.Add(noutbuklar);
+            categories.Add(computers);
 
-            // Subcategories for Noutbuklar
-            var noutbuklarSubcategories = new[]
+            var computersSubcategories = new[]
             {
-                ("Ofis Noutbukları", "ofis-noutbuklari", "Ofis işləri üçün noutbuklar"),
-                ("Oyun Noutbukları", "oyun-noutbuklari", "Oyun üçün güclü noutbuklar"),
-                ("Planşet tipli", "planset-tipli", "Planşet tipli noutbuklar")
+                ("Gaming PCs", "gaming-pcs", "Powerful desktop computers for gaming"),
+                ("Office PCs", "office-pcs", "Efficient desktop computers for work and study")
             };
 
-            foreach (var (name, slug, description) in noutbuklarSubcategories)
+            foreach (var (name, slug, description) in computersSubcategories)
             {
                 categories.Add(new Category
                 {
@@ -2701,38 +2689,33 @@ public class ProductService : IProductService
                     Slug = slug,
                     Description = description,
                     IsActive = true,
-                    SortOrder = categories.Count(c => c.ParentCategoryId == noutbuklarId) + 1,
-                    ParentCategoryId = noutbuklarId,
+                    SortOrder = categories.Count(c => c.ParentCategoryId == computersId) + 1,
+                    ParentCategoryId = computersId,
                     CreatedAt = DateTime.UtcNow
                 });
             }
 
-            // 4. Müşahidə sistemləri (Surveillance Systems)
-            var musahideId = Guid.NewGuid();
-            var musahide = new Category
+            // 4. Accessories
+            var accessoriesId = Guid.NewGuid();
+            var accessories = new Category
             {
-                Id = musahideId,
-                Name = "Müşahidə sistemləri",
-                Slug = "musahide-sistemleri",
-                Description = "Təhlükəsizlik və müşahidə sistemləri",
+                Id = accessoriesId,
+                Name = "Accessories",
+                Slug = "accessories",
+                Description = "Essential computer and mobile accessories",
                 IsActive = true,
                 SortOrder = sortOrder++,
                 CreatedAt = DateTime.UtcNow
             };
-            categories.Add(musahide);
+            categories.Add(accessories);
 
-            // Subcategories for Müşahidə sistemləri
-            var musahideSubcategories = new[]
+            var accessoriesSubcategories = new[]
             {
-                ("Analoq Kamera sistemləri", "analoq-kamera-sistemleri", "Analoq kamera sistemləri"),
-                ("İP Kamera sistemləri", "ip-kamera-sistemleri", "İP kamera sistemləri"),
-                ("WIFI Kameraları", "wifi-kameralari", "WIFI kameralar"),
-                ("Yaddaş Qurğuları", "yaddas-qurgulari", "Yaddaş qurğuları"),
-                ("Damafonlar", "damafonlar", "Damafon sistemləri"),
-                ("Access Control", "access-control", "Giriş nəzarət sistemləri")
+                ("Headphones", "headphones", "Audio devices for music and gaming"),
+                ("Keyboards & Mouse", "keyboards-mouse", "Input devices for your computer")
             };
 
-            foreach (var (name, slug, description) in musahideSubcategories)
+            foreach (var (name, slug, description) in accessoriesSubcategories)
             {
                 categories.Add(new Category
                 {
@@ -2741,43 +2724,33 @@ public class ProductService : IProductService
                     Slug = slug,
                     Description = description,
                     IsActive = true,
-                    SortOrder = categories.Count(c => c.ParentCategoryId == musahideId) + 1,
-                    ParentCategoryId = musahideId,
+                    SortOrder = categories.Count(c => c.ParentCategoryId == accessoriesId) + 1,
+                    ParentCategoryId = accessoriesId,
                     CreatedAt = DateTime.UtcNow
                 });
             }
 
-            // 5. Kompüter avadanlıqları (Computer Equipment)
-            var komputerAvadanliqlariId = Guid.NewGuid();
-            var komputerAvadanliqlari = new Category
+            // 5. Components
+            var componentsId = Guid.NewGuid();
+            var components = new Category
             {
-                Id = komputerAvadanliqlariId,
-                Name = "Kompüter avadanlıqları",
-                Slug = "komputer-avadanliqlari",
-                Description = "Kompüter üçün avadanlıqlar",
+                Id = componentsId,
+                Name = "Components",
+                Slug = "components",
+                Description = "Internal parts for your computer",
                 IsActive = true,
                 SortOrder = sortOrder++,
                 CreatedAt = DateTime.UtcNow
             };
-            categories.Add(komputerAvadanliqlari);
+            categories.Add(components);
 
-            // Subcategories for Kompüter avadanlıqları
-            var komputerAvadanliqlariSubcategories = new[]
+            var componentsSubcategories = new[]
             {
-                ("Monitor", "monitor", "Kompüter monitorları"),
-                ("SSD", "ssd", "SSD sürücüləri"),
-                ("HDD", "hdd-avadanliq", "Hard disk sürücüləri"),
-                ("RAM", "ram", "RAM yaddaşları"),
-                ("CPU", "cpu", "Prosessorlar"),
-                ("Case", "case", "Kompüter qutuları"),
-                ("Qida Bloku", "qida-bloku", "Qida blokları"),
-                ("Qulaqlıq", "qulaqliq", "Qulaqlıqlar"),
-                ("Klavyatura", "klavyatura", "Klavyaturalar"),
-                ("Maus", "maus", "Mauslar"),
-                ("Dinamik", "dinamik", "Dinamiklər")
+                ("Processors", "processors", "Central Processing Units (CPU)"),
+                ("Graphics Cards", "graphics-cards", "Video and GPU products")
             };
 
-            foreach (var (name, slug, description) in komputerAvadanliqlariSubcategories)
+            foreach (var (name, slug, description) in componentsSubcategories)
             {
                 categories.Add(new Category
                 {
@@ -2786,35 +2759,33 @@ public class ProductService : IProductService
                     Slug = slug,
                     Description = description,
                     IsActive = true,
-                    SortOrder = categories.Count(c => c.ParentCategoryId == komputerAvadanliqlariId) + 1,
-                    ParentCategoryId = komputerAvadanliqlariId,
+                    SortOrder = categories.Count(c => c.ParentCategoryId == componentsId) + 1,
+                    ParentCategoryId = componentsId,
                     CreatedAt = DateTime.UtcNow
                 });
             }
 
-            // 6. Ofis avadanlıqları (Office Equipment)
-            var ofisAvadanliqlariId = Guid.NewGuid();
-            var ofisAvadanliqlari = new Category
+            // 6. Networking
+            var networkingId = Guid.NewGuid();
+            var networking = new Category
             {
-                Id = ofisAvadanliqlariId,
-                Name = "Ofis avadanlıqları",
-                Slug = "ofis-avadanliqlari",
-                Description = "Ofis üçün avadanlıqlar",
+                Id = networkingId,
+                Name = "Networking",
+                Slug = "networking",
+                Description = "Network and connectivity hardware",
                 IsActive = true,
                 SortOrder = sortOrder++,
                 CreatedAt = DateTime.UtcNow
             };
-            categories.Add(ofisAvadanliqlari);
+            categories.Add(networking);
 
-            // Subcategories for Ofis avadanlıqları
-            var ofisAvadanliqlariSubcategories = new[]
+            var networkingSubcategories = new[]
             {
-                ("UPS", "ups", "UPS sistemləri"),
-                ("Printer", "printer", "Priterlər"),
-                ("Uzadıcı", "uzadici", "Uzadıcılar")
+                ("Routers", "routers", "Wireless and wired network routers"),
+                ("Switches", "switches", "Network switch hardware")
             };
 
-            foreach (var (name, slug, description) in ofisAvadanliqlariSubcategories)
+            foreach (var (name, slug, description) in networkingSubcategories)
             {
                 categories.Add(new Category
                 {
@@ -2823,37 +2794,33 @@ public class ProductService : IProductService
                     Slug = slug,
                     Description = description,
                     IsActive = true,
-                    SortOrder = categories.Count(c => c.ParentCategoryId == ofisAvadanliqlariId) + 1,
-                    ParentCategoryId = ofisAvadanliqlariId,
+                    SortOrder = categories.Count(c => c.ParentCategoryId == networkingId) + 1,
+                    ParentCategoryId = networkingId,
                     CreatedAt = DateTime.UtcNow
                 });
             }
 
-            // 7. Şəbəkə avadanlıqları (Network Equipment)
-            var sebekeAvadanliqlariId = Guid.NewGuid();
-            var sebekeAvadanliqlari = new Category
+            // 7. Smart Devices
+            var smartDevicesId = Guid.NewGuid();
+            var smartDevices = new Category
             {
-                Id = sebekeAvadanliqlariId,
-                Name = "Şəbəkə avadanlıqları",
-                Slug = "sebeke-avadanliqlari",
-                Description = "Şəbəkə üçün avadanlıqlar",
+                Id = smartDevicesId,
+                Name = "Smart Devices",
+                Slug = "smart-devices",
+                Description = "Wearables and smart home technology",
                 IsActive = true,
                 SortOrder = sortOrder++,
                 CreatedAt = DateTime.UtcNow
             };
-            categories.Add(sebekeAvadanliqlari);
+            categories.Add(smartDevices);
 
-            // Subcategories for Şəbəkə avadanlıqları
-            var sebekeAvadanliqlariSubcategories = new[]
+            var smartDevicesSubcategories = new[]
             {
-                ("Router", "router", "Routerlər"),
-                ("Access point", "access-point", "Access pointlər"),
-                ("Range extender", "range-extender", "Range extenderlər"),
-                ("Switch", "switch", "Switchlər"),
-                ("Wifi adapter", "wifi-adapter", "Wifi adapterlər")
+                ("Smart Watches", "smart-watches", "Smart wearable wrist devices"),
+                ("Smart Home Devices", "smart-home-devices", "Smart technology for your home")
             };
 
-            foreach (var (name, slug, description) in sebekeAvadanliqlariSubcategories)
+            foreach (var (name, slug, description) in smartDevicesSubcategories)
             {
                 categories.Add(new Category
                 {
@@ -2862,8 +2829,8 @@ public class ProductService : IProductService
                     Slug = slug,
                     Description = description,
                     IsActive = true,
-                    SortOrder = categories.Count(c => c.ParentCategoryId == sebekeAvadanliqlariId) + 1,
-                    ParentCategoryId = sebekeAvadanliqlariId,
+                    SortOrder = categories.Count(c => c.ParentCategoryId == smartDevicesId) + 1,
+                    ParentCategoryId = smartDevicesId,
                     CreatedAt = DateTime.UtcNow
                 });
             }
@@ -2874,7 +2841,7 @@ public class ProductService : IProductService
         }
         catch (Exception ex)
         {
-            throw new InvalidOperationException($"Failed to add Azerbaijani categories: {ex.Message}", ex);
+            throw new InvalidOperationException($"Failed to add categories: {ex.Message}", ex);
         }
     }
 

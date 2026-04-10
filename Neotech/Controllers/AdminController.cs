@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Neotech.Application.DTOs;
@@ -1749,7 +1749,7 @@ public class AdminController : ControllerBase
     #region Category Management
 
     /// <summary>
-    /// Add Azerbaijani categories to database (Admin only)
+    /// Seed categories to database (Admin only)
     /// </summary>
     [HttpPost("add-azerbaijani-categories")]
     [ProducesResponseType(StatusCodes.Status200OK)]
@@ -1762,7 +1762,7 @@ public class AdminController : ControllerBase
             await _productService.AddAzerbaijaniCategoriesAsync(cancellationToken);
             
             return Ok(new { 
-                message = "Azerbaijani categories added successfully!",
+                message = "Categories seeded successfully!",
                 timestamp = DateTime.UtcNow
             });
         }
